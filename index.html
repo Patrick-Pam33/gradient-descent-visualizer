@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gradient descent convergence visualizer</title>
+<meta name="claude:search" content="An interactive optimization visualizer that runs nine optimizers (gradient descent, SGD, momentum, Nesterov, Adagrad, RMSProp, Adam, Newton, BFGS) on the cost function of sixteen machine learning models, from linear, ridge, lasso and Poisson regression to logistic, softmax, SVM and a tiny neural net. It draws the 3D cost surface, a convexity slice, a contour map with the zigzag path to the minimizer and a convergence curve. Controls set the learning rate, momentum, damping, regularization and start point.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="wrap head">
+    <div>
+      <h1>Watch an optimizer walk to the minimum</h1>
+      <p class="lede">Pick a machine learning model and one or more optimizers, tune the step size, and see the cost surface, its contours and the path each update takes, zigzags included.</p>
+    </div>
+    <div class="figs" id="figs"></div>
+  </div>
+</header>
+
+<main class="wrap">
+  <aside class="panel" id="panel">
+    <fieldset>
+      <legend>Machine learning model</legend>
+      <label for="model">Algorithm (sets the cost function)</label>
+      <select id="model"></select>
+      <label for="lam" id="lamLabel">Regularization λ</label>
+      <input id="lam" type="number" step="0.01" min="0">
+      <div id="mpBox"><label for="mp" id="mpLabel">Model parameter</label><input id="mp" type="number" step="0.05"></div>
+      <label class="check"><input id="center" type="checkbox"> Center the feature x (rounder contours, less zigzag)</label>
+    </fieldset>
+
+    <fieldset>
+      <legend>Optimization algorithms</legend>
+      <p class="hint">Tick one or several to compare their paths.</p>
+      <div id="methods" class="methods"></div>
+      <div id="hyper"></div>
+    </fieldset>
+
+    <fieldset>
+      <legend>Start and stopping</legend>
+      <div class="two">
+        <div><label for="w0">Start w₀</label><input id="w0" type="number" step="0.1"></div>
+        <div><label for="b0">Start b₀</label><input id="b0" type="number" step="0.1"></div>
+      </div>
+      <p class="hint">Or click anywhere on the contour plot.</p>
+      <div class="two">
+        <div><label for="iters">Max iterations</label><input id="iters" type="number" min="1" max="2000" step="1"></div>
+        <div><label for="tol">Stop when ‖∇J‖ &lt;</label><input id="tol" type="number" step="any" min="0"></div>
+      </div>
+    </fieldset>
+
+    <div class="btns">
+      <button id="newData" type="button">New random data</button>
+      <button id="reset" type="button" class="ghost">Reset defaults</button>
+    </div>
+  </aside>
+
+  <section class="charts">
+    <div class="player">
+      <button id="play" type="button" aria-label="Play the path">Play</button>
+      <label for="step" class="sr">Iteration shown</label>
+      <input id="step" type="range" min="0" value="0" step="1">
+      <output id="stepOut" for="step">0</output>
+      <label for="speed" class="sr">Animation speed</label>
+      <select id="speed"><option value="0.5">Slow</option><option value="1" selected>Normal</option><option value="2.5">Fast</option></select>
+    </div>
+
+    <article class="card wide">
+      <h2>Contours and the path to the minimizer</h2>
+      <p class="sub" id="contourSub"></p>
+      <div class="fxwrap"><div id="contour" class="plot tall"></div><svg id="contourFx" class="fx" aria-hidden="true"></svg></div>
+    </article>
+
+    <article class="card wide">
+      <h2>Cost surface J(w, b)</h2>
+      <p class="sub">Drag to rotate. Colour shows height, from violet at the minimum to red. Each ball rolls down its optimizer's path and drains into θ*.</p>
+      <div class="btns svgbtns"><button id="svgDl" type="button" class="ghost">Download SVG</button><button id="svgCopy" type="button" class="ghost">Copy SVG</button><span id="svgMsg" class="hint" role="status"></span></div>
+      <div id="surface" class="plot xtall"><svg id="surf3d" role="img" aria-label="3D cost surface with optimizer paths. Drag to rotate."></svg></div>
+    </article>
+
+    <article class="card">
+      <h2>Is the cost convex?</h2>
+      <p class="sub" id="convexSub"></p>
+      <label for="slice" class="inline">Slice through the minimizer along</label>
+      <select id="slice" class="inline">
+        <option value="flat">the flattest direction (smallest curvature)</option>
+        <option value="steep">the steepest direction (largest curvature)</option>
+        <option value="w">w, with b = b*</option>
+        <option value="b">b, with w = w*</option>
+      </select>
+      <div id="convex" class="plot"></div>
+    </article>
+
+    <article class="card">
+      <h2>Convergence: J(θₖ) − J* by iteration</h2>
+      <p class="sub">Log scale. A straight line is linear convergence; a curve that plunges is Newton's quadratic convergence.</p>
+      <div id="curve" class="plot"></div>
+    </article>
+
+    <article class="card wide notes" id="notes"></article>
+  </section>
+</main>
+
+<footer class="wrap"><p>The dataset is synthetic: 40 points with one feature x, regenerated by "New random data". Parameters are the weight w and bias b, so θ = (w, b).</p></footer>
+
+<script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+<script>window.Plotly || document.write('<script src="plotly-2.35.2.min.js"><\/script>')</script>
+<script src="surface3d.js"></script>
+<script src="optim.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
