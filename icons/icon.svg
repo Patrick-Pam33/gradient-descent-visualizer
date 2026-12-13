@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="0" fill="#10223a"/>
+  <g fill="none" stroke-width="14">
+    <ellipse cx="270" cy="280" rx="210" ry="120" transform="rotate(-28 270 280)" stroke="#264f86"/>
+    <ellipse cx="270" cy="280" rx="155" ry="86" transform="rotate(-28 270 280)" stroke="#2a7fc4"/>
+    <ellipse cx="270" cy="280" rx="102" ry="56" transform="rotate(-28 270 280)" stroke="#4fb3e8"/>
+    <ellipse cx="270" cy="280" rx="52" ry="28" transform="rotate(-28 270 280)" stroke="#9fdcf7"/>
+  </g>
+  <polyline points="96,148 178,138 128,196 214,190 168,236 238,238 214,266 270,280" fill="none" stroke="#ff7a1a" stroke-width="16" stroke-linejoin="round" stroke-linecap="round"/>
+  <circle cx="96" cy="148" r="18" fill="#ff7a1a"/>
+  <circle cx="270" cy="280" r="22" fill="#ffd23f" stroke="#10223a" stroke-width="6"/>
+</svg>

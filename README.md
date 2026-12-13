@@ -18,8 +18,16 @@ GNA notes: x0 = x1 = the start point; σ_k = σ(k+α−1)/k; the gradient term i
 - `surface3d.js` – the 3D cost surface, drawn on a plain canvas (no WebGL needed)
 - `plotly-2.35.2.min.js` – local copy of Plotly, loaded only if the CDN is unreachable
 
+## Install as an app
+Once the site is on GitHub Pages it is an installable app (PWA) that works offline after the first visit:
+- **Desktop (Chrome/Edge):** click the install icon in the address bar, or the **Install app** button in the side panel.
+- **Android (Chrome):** menu → *Install app* / *Add to Home screen*.
+- **iPhone/iPad (Safari):** Share → *Add to Home Screen*.
+
+Files: `manifest.webmanifest` (name, icons, colors), `sw.js` (offline cache; bump `VERSION` when you change any file), `icons/`.
+
 ## Run locally
-Open `index.html` in a browser, or `python3 -m http.server` and go to http://localhost:8000.
+Open `index.html` in a browser (no offline/install there), or run `python3 -m http.server` and go to http://localhost:8000.
 
 ## Deploy on GitHub Pages
 Push these files to the root of a repo, then Settings → Pages → Deploy from a branch → `main` / root.

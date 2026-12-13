@@ -5,6 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gradient descent convergence visualizer</title>
 <meta name="claude:search" content="An interactive optimization visualizer that runs nine optimizers (gradient descent, SGD, momentum, Nesterov, Adagrad, RMSProp, Adam, Newton, BFGS) on the cost function of sixteen machine learning models, from linear, ridge, lasso and Poisson regression to logistic, softmax, SVM and a tiny neural net. It draws the 3D cost surface, a convexity slice, a contour map with the zigzag path to the minimizer and a convergence curve. Controls set the learning rate, momentum, damping, regularization and start point.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#4fb3e8">
+<link rel="icon" href="icons/icon.svg" type="image/svg+xml">
+<link rel="icon" href="icons/icon-192.png" sizes="192x192">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="GD Visualizer">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600&display=swap" rel="stylesheet">
@@ -56,6 +64,7 @@
     <div class="btns">
       <button id="newData" type="button">New random data</button>
       <button id="reset" type="button" class="ghost">Reset defaults</button>
+      <button id="install" type="button" class="ghost" hidden>Install app</button>
     </div>
   </aside>
 
@@ -112,5 +121,18 @@
 <script src="surface3d.js"></script>
 <script src="optim.js"></script>
 <script src="app.js"></script>
+<script>
+{
+  // Installable app: register the offline service worker and offer an Install button where the browser supports it.
+  if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+    try { navigator.serviceWorker.register('sw.js').catch(() => {}); } catch (e) { /* not allowed here: the page still works */ }
+  }
+  let deferred = null;
+  const btn = document.getElementById('install');
+  window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); deferred = e; btn.hidden = false; });
+  btn.addEventListener('click', async () => { if (!deferred) return; deferred.prompt(); await deferred.userChoice; deferred = null; btn.hidden = true; });
+  window.addEventListener('appinstalled', () => { btn.hidden = true; });
+}
+</script>
 </body>
 </html>
